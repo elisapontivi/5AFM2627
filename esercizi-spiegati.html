@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
   <div class="doors">
     <a class="door" href="#lezioni">
       <span class="num"><svg><use href="#i-book"/></svg></span>
-      <span><b>Lezioni per argomento</b><span class="s">8 video brevi (5–11 min) divisi in 4 argomenti, nell'ordine del programma, con le schede di studio.</span><span class="go">Vai alle lezioni ↓</span></span>
+      <span><b>Lezioni per argomento</b><span class="s">9 video brevi (5–11 min) divisi in 5 argomenti, nell'ordine del programma, con le schede di studio.</span><span class="go">Vai alle lezioni ↓</span></span>
     </a>
     <a class="door exam" href="#prove">
       <span class="num"><svg><use href="#i-exam"/></svg></span>
@@ -195,6 +195,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
     <li><a href="#arg-capitale"><i>2</i>Aumenti di capitale</a></li>
     <li><a href="#arg-immobilizzazioni"><i>3</i>Immobilizzazioni: vendita, manutenzione, svalutazione</a></li>
     <li><a href="#arg-rimanenze"><i>4</i>Rimanenze</a></li>
+    <li><a href="#arg-ratei"><i>5</i>Ratei e risconti</a></li>
   </ul>
 
   <!-- 1 · PERSONALE -->
@@ -332,6 +333,23 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
       <button class="jump" data-jump="epsilon:636">Epsilon spa <b>10:36</b></button>
     </div>
   </div>
+  <!-- 5 · RATEI E RISCONTI -->
+  <div class="topic" id="arg-ratei">
+    <div class="topic-head"><span class="n">5</span><div><h3>Ratei e risconti</h3><p>Le scritture di assestamento del 31/12 e il principio di competenza: costi e ricavi a cavallo d'anno.</p></div></div>
+    <article class="feature" id="ratei-risconti">
+      <div class="player"><div class="inner" data-video="ratei"></div></div>
+      <div class="chap">
+        <div class="meta"><span class="badge">Lezione 8</span><span class="time"><svg width="14" height="14"><use href="#i-clock"/></svg>11 min</span></div>
+        <h3>Ratei e risconti</h3>
+        <p class="d">Ratei attivi e passivi, risconti attivi e passivi: il calcolo in giorni o mesi, le scritture del 31/12 e della riapertura, dove vanno nel bilancio e lo schema per non sbagliare. Scegli il capitolo:</p>
+        <ol class="chapters" data-for="ratei"></ol>
+        <div class="files">
+          <a class="file main" href="Appunti_ratei_e_risconti.pdf" target="_blank" rel="noopener"><svg><use href="#i-pen"/></svg>Appunti della prof</a>
+          <a class="file alt" href="appunti_scritture_di_assestamento.pdf" target="_blank" rel="noopener"><svg><use href="#i-pen"/></svg>Appunti: scritture di assestamento</a>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <!-- ============ PARTE 2 · PROVE COMPLETE SVOLTE ============ -->
@@ -432,6 +450,7 @@ const VIDEO = {
   personale:        { youtube: "", mp4: "video_lezione_1_personale_e_TFR.mp4",                  poster: "poster_lezione_1_personale_e_TFR.jpg" },
   epsilon:          { youtube: "", mp4: "video_Epsilon_spa_soluzione_semplificata.mp4",        poster: "poster_Epsilon_spa_semplificata.jpg" },
   rimanenze:        { youtube: "", mp4: "video_lezione_6_rimanenze_Beta_spa.mp4", poster: "poster_lezione_6_rimanenze.jpg" },
+  ratei:            { youtube: "", mp4: "video_lezione_8_ratei_e_risconti.mp4", poster: "poster_lezione_8_ratei_e_risconti.jpg" },
   svalutazione:     { youtube: "", mp4: "video_lezione_7_svalutazione_immobilizzazioni.mp4", poster: "poster_lezione_7_svalutazione.jpg" },
   manutenzione:     { youtube: "", mp4: "video_lezione_5_manutenzione_ordinaria_straordinaria.mp4", poster: "poster_lezione_5_manutenzione.jpg" },
   sigma_sistema:    { youtube: "", mp4: "video_Sigma_spa_soluzione_sistema.mp4",              poster: "poster_Sigma_spa_sistema.jpg" },
@@ -444,6 +463,19 @@ const VIDEO = {
 };
 /* capitoli dei video (secondi dall'inizio) */
 const CHAPTERS = {
+ratei: [
+  [0,   "Le scritture di assestamento e il principio di competenza"],
+  [60,  "Costi e ricavi a cavallo d'anno: stornare o aggiungere"],
+  [80,  "Ratei attivi: i BTP"],
+  [202, "Ratei passivi: il mutuo"],
+  [308, "Ratei passivi: il finanziamento"],
+  [372, "Ratei attivi: il titolo"],
+  [432, "Risconti attivi: l'assicurazione"],
+  [506, "Risconti passivi: l'affitto"],
+  [564, "Lo schema per non sbagliare"],
+  [592, "Dove vanno nel bilancio"],
+  [608, "Prova tu: un risconto attivo"]
+],
 svalutazione: [
   [0,   "Il valore netto contabile"],
   [74,  "Il valore recuperabile"],
@@ -569,7 +601,7 @@ const Track = (() => {
 
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 
-const DUR = { svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
+const DUR = { ratei: "11:10", svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
 
 function cover(box, key) {
   const v = VIDEO[key] || {};
