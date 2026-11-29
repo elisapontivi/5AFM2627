@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
   <div class="doors">
     <a class="door" href="#lezioni">
       <span class="num"><svg><use href="#i-book"/></svg></span>
-      <span><b>Lezioni per argomento</b><span class="s">10 video brevi (5–11 min) divisi in 5 argomenti, nell'ordine del programma, con le schede di studio.</span><span class="go">Vai alle lezioni ↓</span></span>
+      <span><b>Lezioni per argomento</b><span class="s">11 video brevi (5–11 min) divisi in 5 argomenti, nell'ordine del programma, con le schede di studio.</span><span class="go">Vai alle lezioni ↓</span></span>
     </a>
     <a class="door exam" href="#prove">
       <span class="num"><svg><use href="#i-exam"/></svg></span>
@@ -275,7 +275,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
 
   <!-- 3 · IMMOBILIZZAZIONI -->
   <div class="topic" id="arg-immobilizzazioni">
-    <div class="topic-head"><span class="n">3</span><div><h3>Immobilizzazioni materiali</h3><p>Vendita e acquisto dei beni, plusvalenze e minusvalenze, manutenzione ordinaria e straordinaria, svalutazione e nuovo ammortamento, costruzioni in economia.</p></div></div>
+    <div class="topic-head"><span class="n">3</span><div><h3>Immobilizzazioni materiali</h3><p>Vendita e acquisto dei beni, plusvalenze e minusvalenze, manutenzione ordinaria e straordinaria, svalutazione e nuovo ammortamento, costruzioni in economia, contributo in conto impianti.</p></div></div>
     <div class="lessons">
       <article class="lesson" id="immobilizzazioni">
         <div class="player" data-video="immobilizzazioni"></div>
@@ -320,6 +320,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
         </div>
       </article>
     </div>
+    <article class="feature" id="contributo" style="margin-top:22px">
+      <div class="player"><div class="inner" data-video="contributo"></div></div>
+      <div class="chap">
+        <div class="meta"><span class="badge">Lezione 10</span><span class="time"><svg width="14" height="14"><use href="#i-clock"/></svg>9 min</span></div>
+        <h3>Il contributo in conto impianti</h3>
+        <p class="d">Dalla concessione al risconto passivo, seguendo i mastrini: acquisto dell'impianto, contributo del 40%, ammortamento di 8 mesi, bilancio al 31/12 e anno successivo. Scegli il capitolo:</p>
+        <ol class="chapters" data-for="contributo"></ol>
+        <div class="files"><a class="file alt" href="appunti_contributo_conto_impianti.pdf" target="_blank" rel="noopener"><svg><use href="#i-pen"/></svg>Appunti della prof</a></div>
+      </div>
+    </article>
     <div class="also"><span>Lo ritrovi nelle prove:</span>
       <button class="jump" data-jump="epsilon:388">Epsilon spa <b>6:28</b></button>
       <button class="jump" data-jump="sigma:963">Sigma spa <b>16:03</b></button>
@@ -461,6 +471,7 @@ const VIDEO = {
   epsilon:          { youtube: "", mp4: "video_Epsilon_spa_soluzione_semplificata.mp4",        poster: "poster_Epsilon_spa_semplificata.jpg" },
   rimanenze:        { youtube: "", mp4: "video_lezione_6_rimanenze_Beta_spa.mp4", poster: "poster_lezione_6_rimanenze.jpg" },
   ratei:            { youtube: "", mp4: "video_lezione_8_ratei_e_risconti.mp4", poster: "poster_lezione_8_ratei_e_risconti.jpg" },
+  contributo:       { youtube: "", mp4: "video_lezione_10_contributo_conto_impianti.mp4", poster: "poster_lezione_10_contributo_conto_impianti.jpg" },
   costruzioni:      { youtube: "", mp4: "video_lezione_9_costruzioni_in_economia.mp4", poster: "poster_lezione_9_costruzioni_in_economia.jpg" },
   svalutazione:     { youtube: "", mp4: "video_lezione_7_svalutazione_immobilizzazioni.mp4", poster: "poster_lezione_7_svalutazione.jpg" },
   manutenzione:     { youtube: "", mp4: "video_lezione_5_manutenzione_ordinaria_straordinaria.mp4", poster: "poster_lezione_5_manutenzione.jpg" },
@@ -474,6 +485,18 @@ const VIDEO = {
 };
 /* capitoli dei video (secondi dall'inizio) */
 const CHAPTERS = {
+contributo: [
+  [0,   "Che cosa sono i contributi in conto impianti"],
+  [50,  "Il bilancio di partenza e i mastrini"],
+  [92,  "Alfa spa: il testo e l'acquisto dell'impianto"],
+  [158, "La concessione del contributo (20/05)"],
+  [188, "L'incasso del contributo (31/07)"],
+  [206, "A fine anno: l'ammortamento di 8 mesi"],
+  [272, "Il risconto passivo del contributo"],
+  [350, "Stato patrimoniale e conto economico al 31/12/T"],
+  [392, "L'anno T+1: riapertura e nuovo risconto"],
+  [478, "In sintesi"]
+],
 costruzioni: [
   [0,   "Che cosa sono le costruzioni in economia"],
   [52,  "Perché un ricavo? Costi e ricavo si annullano"],
@@ -623,7 +646,7 @@ const Track = (() => {
 
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 
-const DUR = { costruzioni: "5:29", ratei: "11:10", svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
+const DUR = { contributo: "8:37", costruzioni: "5:29", ratei: "11:10", svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
 
 function cover(box, key) {
   const v = VIDEO[key] || {};
