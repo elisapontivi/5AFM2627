@@ -78,6 +78,7 @@ main{padding:0 0 60px}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .badge{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:750;color:var(--blue);background:var(--soft);border-radius:5px;padding:3px 8px}
 .badge.exam{color:var(--amber);background:var(--amber-soft)}
+.badge.new{color:#fff;background:#c0392b}
 .time{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
 .lesson h3,.chap h3{font-size:21px;line-height:1.25;margin:2px 0 8px}
 p.d{color:var(--muted);margin:0 0 14px;font-size:15px}
@@ -179,12 +180,34 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
     </a>
     <a class="door exam" href="#prove">
       <span class="num"><svg><use href="#i-exam"/></svg></span>
-      <span><b>Prove complete svolte</b><span class="s">3 prove intere risolte dall'inizio alla fine (24–35 min), con la traccia e i capitoli per saltare al punto che ti serve.</span><span class="go">Vai alle prove ↓</span></span>
+      <span><b>Prove complete svolte</b><span class="s">3 prove intere risolte dall'inizio alla fine (24–35 min) e, in cima alla pagina, il nuovo esercizio Lambda spa, con la traccia e i capitoli per saltare al punto che ti serve.</span><span class="go">Vai alle prove ↓</span></span>
     </a>
   </div>
 </div></header>
 
 <main class="wrap">
+
+<!-- ============ NUOVO ============ -->
+<section class="part" id="nuovo" aria-labelledby="nuovo-h">
+  <div class="part-head"><span class="tag exam">Nuovo</span><h2 id="nuovo-h">Ultimo video caricato</h2></div>
+  <article class="exam-card" id="lambda">
+    <div class="exam-top">
+      <div>
+        <div class="meta"><span class="badge new">Nuovo</span><span class="badge exam">Esercizio completo</span><span class="badge">Passo per passo</span><span class="time"><svg width="14" height="14"><use href="#i-clock"/></svg>25 min</span></div>
+        <h3>Lambda spa · bilancio 2025 e 2026</h3>
+        <p>Costruiamo il bilancio 2025 a ritroso (imposte, personale, rimanenze) e arriviamo al 2026 con IVA, crediti, debiti e i mastrini delle variazioni.</p>
+        <div class="inside"><span>Argomenti dentro:</span><a href="#arg-personale">Personale e TFR</a><a href="#arg-capitale">Aumento di capitale e notaio</a><a href="#arg-immobilizzazioni">Nuovo impianto, contributo, costruzione in economia, svalutazione</a><a href="#arg-rimanenze">Rimanenze</a></div>
+      </div>
+      <div class="files">
+        <a class="file alt" href="Soluzione_Lambda_spa.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>La soluzione</a>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="player"><div class="inner" data-video="lambda"></div></div>
+      <div class="chap"><p class="d">Scegli il capitolo:</p><ol class="chapters" data-for="lambda"></ol></div>
+    </div>
+  </article>
+</section>
 
 <!-- ============ PARTE 1 · LEZIONI PER ARGOMENTO ============ -->
 <section class="part" id="lezioni" aria-labelledby="lezioni-h">
@@ -425,24 +448,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
     <div class="feature" id="sigma-sistema" role="tabpanel" aria-labelledby="tab-sigma-sistema" hidden>
       <div class="player"><div class="inner" data-video="sigma_sistema"></div></div>
       <div class="chap"><p class="d"><span class="hardtxt">Con la risoluzione del sistema per i costi del personale: DIFFICILE!</span> Scegli il capitolo:</p><ol class="chapters" data-for="sigma_sistema"></ol></div>
-    </div>
-  </article>
-
-  <article class="exam-card" id="lambda">
-    <div class="exam-top">
-      <div>
-        <div class="meta"><span class="badge exam">Esercizio completo</span><span class="badge">Passo per passo</span><span class="time"><svg width="14" height="14"><use href="#i-clock"/></svg>25 min</span></div>
-        <h3>Lambda spa · bilancio 2025 e 2026</h3>
-        <p>Costruiamo il bilancio 2025 a ritroso (imposte, personale, rimanenze) e arriviamo al 2026 con IVA, crediti, debiti e i mastrini delle variazioni.</p>
-        <div class="inside"><span>Argomenti dentro:</span><a href="#arg-personale">Personale e TFR</a><a href="#arg-capitale">Aumento di capitale e notaio</a><a href="#arg-immobilizzazioni">Nuovo impianto, contributo, costruzione in economia, svalutazione</a><a href="#arg-rimanenze">Rimanenze</a></div>
-      </div>
-      <div class="files">
-        <a class="file alt" href="Soluzione_Lambda_spa.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>La soluzione</a>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="player"><div class="inner" data-video="lambda"></div></div>
-      <div class="chap"><p class="d">Scegli il capitolo:</p><ol class="chapters" data-for="lambda"></ol></div>
     </div>
   </article>
 
