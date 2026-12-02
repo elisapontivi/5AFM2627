@@ -231,6 +231,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
       <button class="jump" data-jump="epsilon:772">Epsilon spa <b>12:52</b></button>
       <button class="jump" data-jump="sigma:347">Sigma spa <b>5:47</b></button>
       <button class="jump" data-jump="alfa:209">Alfa spa 2016 <b>3:29</b></button>
+      <button class="jump" data-jump="lambda:194">Lambda spa <b>3:14</b></button>
       <button class="jump" data-jump="alfa:863">Alfa spa 2017 <b>14:23</b></button>
     </div>
   </div>
@@ -270,6 +271,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
       <button class="jump" data-jump="epsilon:296">Epsilon spa <b>4:56</b></button>
       <button class="jump" data-jump="sigma:652">Sigma spa <b>10:52</b></button>
       <button class="jump" data-jump="alfa:1145">Alfa spa <b>19:05</b></button>
+      <button class="jump" data-jump="lambda:492">Lambda spa <b>8:12</b></button>
     </div>
   </div>
 
@@ -334,6 +336,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
       <button class="jump" data-jump="epsilon:388">Epsilon spa <b>6:28</b></button>
       <button class="jump" data-jump="sigma:963">Sigma spa <b>16:03</b></button>
       <button class="jump" data-jump="alfa:1376">Alfa spa <b>22:56</b></button>
+      <button class="jump" data-jump="lambda:579">Lambda spa <b>9:39</b></button>
     </div>
   </div>
 
@@ -351,6 +354,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
     </article>
     <div class="also"><span>Lo ritrovi nelle prove:</span>
       <button class="jump" data-jump="epsilon:636">Epsilon spa <b>10:36</b></button>
+      <button class="jump" data-jump="lambda:232">Lambda spa <b>3:52</b></button>
     </div>
   </div>
   <!-- 5 · RATEI E RISCONTI -->
@@ -424,6 +428,24 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display
     </div>
   </article>
 
+  <article class="exam-card" id="lambda">
+    <div class="exam-top">
+      <div>
+        <div class="meta"><span class="badge exam">Esercizio completo</span><span class="badge">Passo per passo</span><span class="time"><svg width="14" height="14"><use href="#i-clock"/></svg>25 min</span></div>
+        <h3>Lambda spa · bilancio 2025 e 2026</h3>
+        <p>Costruiamo il bilancio 2025 a ritroso (imposte, personale, rimanenze) e arriviamo al 2026 con IVA, crediti, debiti e i mastrini delle variazioni.</p>
+        <div class="inside"><span>Argomenti dentro:</span><a href="#arg-personale">Personale e TFR</a><a href="#arg-capitale">Aumento di capitale e notaio</a><a href="#arg-immobilizzazioni">Nuovo impianto, contributo, costruzione in economia, svalutazione</a><a href="#arg-rimanenze">Rimanenze</a></div>
+      </div>
+      <div class="files">
+        <a class="file alt" href="Soluzione_Lambda_spa.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>La soluzione</a>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="player"><div class="inner" data-video="lambda"></div></div>
+      <div class="chap"><p class="d">Scegli il capitolo:</p><ol class="chapters" data-for="lambda"></ol></div>
+    </div>
+  </article>
+
   <article class="exam-card" id="alfa">
     <div class="exam-top">
       <div>
@@ -477,6 +499,7 @@ const VIDEO = {
   manutenzione:     { youtube: "", mp4: "video_lezione_5_manutenzione_ordinaria_straordinaria.mp4", poster: "poster_lezione_5_manutenzione.jpg" },
   sigma_sistema:    { youtube: "", mp4: "video_Sigma_spa_soluzione_sistema.mp4",              poster: "poster_Sigma_spa_sistema.jpg" },
   sigma:            { youtube: "", mp4: "video_Sigma_spa_soluzione_semplice.mp4",              poster: "poster_Sigma_spa_semplice.jpg" },
+  lambda:           { youtube: "", mp4: "video_Lambda_spa_passo_passo.mp4",                    poster: "poster_Lambda_spa_passo_passo.jpg" },
   riepilogo:        { youtube: "", mp4: "video_riepilogo_costi_personale.mp4",                  poster: "poster_riepilogo_costi_personale.jpg" },
   pagamento:        { youtube: "", mp4: "video_lezione_2_aumento_a_pagamento.mp4",              poster: "poster_lezione_2_aumento_a_pagamento.jpg" },
   immobilizzazioni: { youtube: "", mp4: "video_lezione_3_vendita_e_acquisto_immobilizzazioni.mp4", poster: "poster_lezione_3_vendita_e_acquisto_immobilizzazioni.jpg" },
@@ -568,6 +591,24 @@ epsilon: [
   [1132, "IVA, crediti, debiti e banca"],
   [1414, "Sintesi e controllo finale"]
 ],
+lambda: [
+  [0,    "Lo stato patrimoniale 2025"],
+  [66,   "Immobilizzazioni e ammortamenti nel conto economico"],
+  [127,  "Utile e imposte a ritroso"],
+  [194,  "Costi del personale 2025"],
+  [232,  "Rimanenze: stato patrimoniale e conto economico"],
+  [363,  "Il conto economico 2025 per differenza"],
+  [435,  "Destinazione dell'utile e dividendi"],
+  [492,  "Aumento di capitale e fattura del notaio"],
+  [579,  "Nuovo impianto, contributo e costruzione in economia"],
+  [692,  "Ammortamenti e svalutazione 2026"],
+  [782,  "Rimanenze e personale 2026"],
+  [888,  "IVA, crediti e debiti"],
+  [1086, "Conto economico 2026 e imposte"],
+  [1189, "Stato patrimoniale 2026"],
+  [1275, "Le variazioni con i mastrini"],
+  [1444, "Riepilogo"]
+],
 sigma_sistema: [
   [0, "Dati del testo e obiettivi"],
   [121, "Conto economico 2025"],
@@ -646,7 +687,7 @@ const Track = (() => {
 
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 
-const DUR = { contributo: "8:37", costruzioni: "5:29", ratei: "11:10", svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
+const DUR = { contributo: "8:37", costruzioni: "5:29", ratei: "11:10", svalutazione: "7:06", rimanenze: "10:27", manutenzione: "10:59", epsilon: "23:50", sigma_sistema: "31:07", sigma: "26:12", lambda: "24:37", riepilogo: "6:13", personale: "6:14", pagamento: "5:20", immobilizzazioni: "4:43", gratuito: "4:40", alfa: "34:50" };
 
 function cover(box, key) {
   const v = VIDEO[key] || {};
