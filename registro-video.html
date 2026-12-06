@@ -65,6 +65,11 @@ dialog::backdrop{background:rgba(16,47,67,.55)}
 .sessions{width:100%;min-width:0;font-size:14px}
 .msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;margin:30px 0;text-align:center}
 .small{font-size:13px;color:var(--muted)}
+.rank{min-width:0}
+.rank td,.rank th{padding:6px 10px}
+.rank .bar{height:8px;border-radius:4px;background:var(--bar);display:block;min-width:2px}
+.mai{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.mai li{background:#fbeaea;color:var(--red);border-radius:999px;padding:3px 11px;font-weight:700;font-size:14px}
 </style>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
@@ -135,9 +140,17 @@ function render() {
 </div>
 <div class="stats">
   <div class="stat"><span>Studenti che hanno guardato</span><b>${active}</b> / ${STUDENTI}</div>
+  <div class="stat"><span>Mai guardato nulla</span><b>${STUDENTI - active}</b> / ${STUDENTI}</div>
   <div class="stat"><span>Visioni in totale</span><b>${visioni}</b></div>
   <div class="stat"><span>Tempo di visione in totale</span><b>${Math.floor(sec / 3600)} h ${two(Math.round(sec % 3600 / 60))} min</b></div>
 </div>
+<section class="panel">
+  <h2>Classifica per minuti guardati</h2>
+  <p class="sub">Tutti i video insieme, dal più al meno attivo. Chi non compare qui non ha ancora guardato nulla.</p>
+  ${rankHTML()}
+  <h3 style="font-size:16px;margin:18px 0 4px">Non hanno ancora guardato nessun video (${STUDENTI - active})</h3>
+  ${active === STUDENTI ? '<p class="small">Tutti hanno guardato almeno un video.</p>' : `<ul class="mai">${Array.from({ length: STUDENTI }, (_, i) => i + 1).filter(s => !rows.some(r => r.student === s)).map(s => `<li>n. ${two(s)}</li>`).join("")}</ul>`}
+</section>
 <section class="panel">
   <h2>Studente per studente</h2>
   <p class="sub">Barra = parte del video effettivamente vista · “fermo a” = punto in cui ha chiuso l’ultima visione · ✓ = arrivato alla fine.</p>
@@ -170,6 +183,22 @@ function render() {
   app.querySelector("#csv").onclick = csv;
   app.querySelector("#reset").onclick = reset;
   app.querySelectorAll(".cellbtn").forEach(b => b.onclick = () => detail(Number(b.dataset.s), b.dataset.v));
+}
+
+function rankHTML() {
+  const per = new Map();
+  data.righe.forEach(r => {
+    const p = per.get(r.student) || { s: r.student, sec: 0, video: 0, fine: 0, ultimo: null };
+    p.sec += Number(r.secondi || 0); p.video++; if (r.finito) p.fine++;
+    if (r.ultimo && (!p.ultimo || new Date(r.ultimo) > new Date(p.ultimo))) p.ultimo = r.ultimo;
+    per.set(r.student, p);
+  });
+  const list = [...per.values()].sort((a, b) => b.sec - a.sec);
+  if (!list.length) return '<p class="small">Nessuna visione registrata.</p>';
+  const max = list[0].sec || 1;
+  return `<div class="tablewrap"><table class="rank"><thead><tr><th>#</th><th>N.</th><th>Minuti</th><th style="width:35%"></th><th>Video aperti</th><th>Arrivato alla fine</th><th>Ultima visione</th></tr></thead><tbody>${
+    list.map((p, i) => `<tr><td>${i + 1}</td><th scope="row">${two(p.s)}</th><td>${minuti(p.sec)}</td><td><span class="bar" style="width:${100 * p.sec / max}%"></span></td><td>${p.video} / ${VIDEOS.length}</td><td>${p.fine}</td><td>${when(p.ultimo)}</td></tr>`).join("")
+  }</tbody></table></div>`;
 }
 
 function stripHTML(v) {
